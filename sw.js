@@ -1,4 +1,4 @@
-const CACHE_NAME = 'epoxy-calc-v1';
+const CACHE_NAME = 'epoxy-calc-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',

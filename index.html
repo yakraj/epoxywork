@@ -639,15 +639,15 @@
         <div class="result-grid">
           <div class="metric resin-a">
             <div class="k">RESIN A</div>
-            <div class="v" id="resinA">0.000 g</div><small>Automatic g / kg display</small>
+            <div class="v" id="resinA">0 g</div><small>Automatic g / kg display</small>
           </div>
           <div class="metric resin-b">
             <div class="k">RESIN B</div>
-            <div class="v" id="resinB">0.000 g</div><small>Automatic g / kg display</small>
+            <div class="v" id="resinB">0 g</div><small>Automatic g / kg display</small>
           </div>
           <div class="metric total">
             <div class="k">TOTAL RESIN</div>
-            <div class="v" id="totalResin">0.000 g</div><small>A + B</small>
+            <div class="v" id="totalResin">0 g</div><small>A + B</small>
           </div>
         </div>
         <p class="formula">Reference: 32 sq ft requires Resin A = 2,000 g and Resin B = 800 g. Quantities scale
@@ -775,9 +775,10 @@
       const fmt = n => n.toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
       const money = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const quantity = grams => {
-        const value = grams >= 1000 ? grams / 1000 : grams;
-        const unit = grams >= 1000 ? 'kg' : 'g';
-        return value.toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' ' + unit;
+        if (Math.round(grams) >= 1000) {
+          return (grams / 1000).toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' kg';
+        }
+        return Math.round(grams).toLocaleString('en-IN') + ' g';
       };
       const localISO = d => { const x = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return x.toISOString().slice(0, 10) };
       $('quoteDate').value = localISO(new Date());
